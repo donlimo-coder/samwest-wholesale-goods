@@ -1,6 +1,9 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ShoppingCart, Heart, Eye } from "lucide-react";
+import { ShoppingCart, Heart, Eye, Check } from "lucide-react";
 import { formatPrice } from "@/lib/utils";
 
 interface ProductCardProps {
@@ -18,8 +21,36 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
+  const router = useRouter();
+  const [loading, setLoading] = useState(false);
+  const [added, setAdded] = useState(false);
+
   const savings = Number(product.retailPrice) - Number(product.wholesalePrice);
   const discountPercent = Math.round((savings / Number(product.retailPrice)) * 100);
+
+  async function handleAddToCart() {
+    setLoading(true);
+
+    try {
+      const res = await fetch("/api/cart", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ productId: product.id, quantity: product.moq }),
+      });
+
+      if (res.status === 401) {
+        router.push("/login");
+        return;
+      }
+
+      if (res.ok) {
+        setAdded(true);
+        setTimeout(() => setAdded(false), 2000);
+      }
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return (
     <div className="bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow group overflow-hidden">
@@ -44,9 +75,9 @@ export default function ProductCard({ product }: ProductCardProps) {
           <button className="bg-white p-2 rounded-full shadow-md text-gray-600 hover:text-blue-600">
             <Heart className="w-4 h-4" />
           </button>
-          <button className="bg-white p-2 rounded-full shadow-md text-gray-600 hover:text-blue-600">
+          <Link href={`/product/${product.slug}`} className="bg-white p-2 rounded-full shadow-md text-gray-600 hover:text-blue-600">
             <Eye className="w-4 h-4" />
-          </button>
+          </Link>
         </div>
       </div>
 
@@ -68,9 +99,23 @@ export default function ProductCard({ product }: ProductCardProps) {
           <p className="text-[10px] text-gray-400 mt-1">Min. Order: {product.moq} units</p>
         </div>
 
-        <button className="w-full bg-blue-50 text-blue-600 font-bold py-2 rounded-lg flex items-center justify-center gap-2 hover:bg-blue-600 hover:text-white transition-colors">
-          <ShoppingCart className="w-4 h-4" />
-          Add to Cart
+        <button
+          onClick={handleAddToCart}
+          disabled={loading}
+          type="button"
+          className="w-full bg-blue-50 text-blue-600 font-bold py-2 rounded-lg flex items-center justify-center gap-2 hover:bg-blue-600 hover:text-white transition-colors disabled:opacity-60"
+        >
+          {added ? (
+            <>
+              <Check className="w-4 h-4" />
+              Added
+            </>
+          ) : (
+            <>
+              <ShoppingCart className="w-4 h-4" />
+              {loading ? "Adding..." : "Add to Cart"}
+            </>
+          )}
         </button>
       </div>
     </div>

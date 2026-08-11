@@ -3,7 +3,8 @@ import { products, categories, wholesalePricing } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import { formatPrice } from "@/lib/utils";
-import { ShoppingCart, Heart, Share2, ShieldCheck, Truck, RotateCcw, Check, Info } from "lucide-react";
+import { Heart, Share2, ShieldCheck, Truck, RotateCcw, Info } from "lucide-react";
+import AddToCartButton from "@/components/AddToCartButton";
 import Link from "next/link";
 
 export default async function ProductPage({ params }: { params: { slug: string } }) {
@@ -120,16 +121,8 @@ export default async function ProductPage({ params }: { params: { slug: string }
               </div>
             )}
 
-            <div className="flex flex-col sm:flex-row gap-4 mb-8">
-              <div className="flex items-center border rounded-xl w-fit">
-                <button className="px-4 py-3 hover:bg-gray-100 transition-colors">-</button>
-                <input type="number" defaultValue={product.moq} className="w-16 text-center focus:outline-none font-bold" />
-                <button className="px-4 py-3 hover:bg-gray-100 transition-colors">+</button>
-              </div>
-              <button className="flex-1 bg-blue-600 text-white font-bold py-4 rounded-xl flex items-center justify-center gap-3 hover:bg-blue-700 transition-colors shadow-lg shadow-blue-200">
-                <ShoppingCart className="w-5 h-5" />
-                Add to Cart
-              </button>
+            <div className="mb-8">
+              <AddToCartButton productId={product.id} moq={product.moq} />
             </div>
 
             <div className="flex flex-wrap gap-6 text-sm">

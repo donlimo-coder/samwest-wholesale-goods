@@ -5,33 +5,34 @@ import { eq, like, or, and, gte, lte } from "drizzle-orm";
 import Link from "next/link";
 import { Filter, ChevronDown, LayoutGrid, List } from "lucide-react";
 
-export default async function ShopPage({ 
-  searchParams 
-}: { 
-  searchParams: { 
-    category?: string, 
+export default async function ShopPage({
+  searchParams
+}: {
+  searchParams: Promise<{
+    category?: string,
     q?: string,
     minPrice?: string,
     maxPrice?: string
-  } 
+  }>
 }) {
+  const params = await searchParams;
   const allCategories = await db.select().from(categories);
-  
+
   let query = db.select().from(products);
-  
+
   const conditions = [];
-  
-  if (searchParams.category) {
-    const cat = allCategories.find(c => c.slug === searchParams.category);
+
+  if (params.category) {
+    const cat = allCategories.find(c => c.slug === params.category);
     if (cat) {
       conditions.push(eq(products.categoryId, cat.id));
     }
   }
-  
-  if (searchParams.q) {
+
+  if (params.q) {
     conditions.push(or(
-      like(products.name, `%${searchParams.q}%`),
-      like(products.brand || '', `%${searchParams.q}%`)
+      like(products.name, `%${params.q}%`),
+      like(products.brand || '', `%${params.q}%`)
     ));
   }
 
@@ -56,17 +57,17 @@ export default async function ShopPage({
                   <ChevronDown className="w-4 h-4 text-gray-400" />
                 </h3>
                 <div className="space-y-2">
-                  <Link 
-                    href="/shop" 
-                    className={`block text-sm py-1 hover:text-blue-600 transition-colors ${!searchParams.category ? 'text-blue-600 font-bold' : 'text-gray-600'}`}
+                  <Link
+                    href="/shop"
+                    className={`block text-sm py-1 hover:text-blue-600 transition-colors ${!params.category ? 'text-blue-600 font-bold' : 'text-gray-600'}`}
                   >
                     All Categories
                   </Link>
                   {allCategories.map(cat => (
-                    <Link 
-                      key={cat.id} 
+                    <Link
+                      key={cat.id}
                       href={`/shop?category=${cat.slug}`}
-                      className={`block text-sm py-1 hover:text-blue-600 transition-colors ${searchParams.category === cat.slug ? 'text-blue-600 font-bold' : 'text-gray-600'}`}
+                      className={`block text-sm py-1 hover:text-blue-600 transition-colors ${params.category === cat.slug ? 'text-blue-600 font-bold' : 'text-gray-600'}`}
                     >
                       {cat.name}
                     </Link>

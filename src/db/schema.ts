@@ -31,8 +31,8 @@ export const products = pgTable("products", {
   retailPrice: decimal("retail_price", { precision: 10, scale: 2 }).notNull(),
   wholesalePrice: decimal("wholesale_price", { precision: 10, scale: 2 }).notNull(),
   stock: integer("stock").default(0).notNull(),
-  moq: integer("moq").default(1).notNull(), // Minimum Order Quantity
-  unit: text("unit").default("unit"), // e.g., "5L", "Carton", "Bag"
+  moq: integer("moq").default(1).notNull(),
+  unit: text("unit").default("unit"),
   isFeatured: boolean("is_featured").default(false).notNull(),
   isBestSeller: boolean("is_best_seller").default(false).notNull(),
   slug: text("slug").notNull().unique(),
@@ -43,8 +43,16 @@ export const wholesalePricing = pgTable("wholesale_pricing", {
   id: uuid("id").defaultRandom().primaryKey(),
   productId: uuid("product_id").references(() => products.id).notNull(),
   minQty: integer("min_qty").notNull(),
-  maxQty: integer("max_qty"), // null means "or more"
+  maxQty: integer("max_qty"),
   unitPrice: decimal("unit_price", { precision: 10, scale: 2 }).notNull(),
+});
+
+export const cartItems = pgTable("cart_items", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  userId: uuid("user_id").references(() => users.id).notNull(),
+  productId: uuid("product_id").references(() => products.id).notNull(),
+  quantity: integer("quantity").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
 export const orders = pgTable("orders", {
@@ -77,7 +85,6 @@ export const reviews = pgTable("reviews", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
-// Relations
 export const productsRelations = relations(products, ({ one, many }) => ({
   category: one(categories, {
     fields: [products.categoryId],
@@ -89,6 +96,17 @@ export const productsRelations = relations(products, ({ one, many }) => ({
 
 export const categoriesRelations = relations(categories, ({ many }) => ({
   products: many(products),
+}));
+
+export const cartItemsRelations = relations(cartItems, ({ one }) => ({
+  user: one(users, {
+    fields: [cartItems.userId],
+    references: [users.id],
+  }),
+  product: one(products, {
+    fields: [cartItems.productId],
+    references: [products.id],
+  }),
 }));
 
 export const ordersRelations = relations(orders, ({ one, many }) => ({
