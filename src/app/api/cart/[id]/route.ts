@@ -12,13 +12,14 @@ function getSession(req: NextRequest) {
 
 export async function PATCH(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const session = getSession(req);
   if (!session) {
     return NextResponse.json({ error: "Not logged in" }, { status: 401 });
   }
 
+  const { id } = await params;
   const { quantity } = await req.json();
 
   if (!quantity || quantity < 1) {
@@ -28,23 +29,25 @@ export async function PATCH(
   await db
     .update(cartItems)
     .set({ quantity })
-    .where(and(eq(cartItems.id, params.id), eq(cartItems.userId, session.userId)));
+    .where(and(eq(cartItems.id, id), eq(cartItems.userId, session.userId)));
 
   return NextResponse.json({ success: true });
 }
 
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const session = getSession(req);
   if (!session) {
     return NextResponse.json({ error: "Not logged in" }, { status: 401 });
   }
 
+  const { id } = await params;
+
   await db
     .delete(cartItems)
-    .where(and(eq(cartItems.id, params.id), eq(cartItems.userId, session.userId)));
+    .where(and(eq(cartItems.id, id), eq(cartItems.userId, session.userId)));
 
   return NextResponse.json({ success: true });
 }
