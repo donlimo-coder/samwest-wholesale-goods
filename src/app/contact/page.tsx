@@ -19,7 +19,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                      <h3 className="font-bold text-blue-900 mb-1">Call Us</h3>
-                     <p className="text-gray-600">+254 700 000 000</p>
+                     <p className="text-gray-600">+254769014233</p>
                      <p className="text-gray-600">+254 711 000 000</p>
                   </div>
                </div>
@@ -32,7 +32,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                      <h3 className="font-bold text-blue-900 mb-1">WhatsApp</h3>
-                     <p className="text-gray-600">+254 700 000 000</p>
+                     <p className="text-gray-600">+254769014233</p>
                      <p className="text-xs text-green-600 font-bold mt-1">Available 8 AM - 8 PM</p>
                   </div>
                </div>

@@ -1,7 +1,13 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
 import { Search, ShoppingCart, User, Heart, Menu, Phone, HelpCircle, Package } from "lucide-react";
+import { verifySession } from "@/lib/auth";
 
-export default function Header() {
+export default async function Header() {
+  const cookieStore = await cookies();
+  const token = cookieStore.get("session")?.value;
+  const session = token ? verifySession(token) : null;
+
   return (
     <header className="w-full">
       {/* Top Bar */}
@@ -15,7 +21,13 @@ export default function Header() {
             <Link href="/track-order" className="flex items-center gap-1 hover:text-blue-200">
               <Package className="w-4 h-4" /> Track Order
             </Link>
-            <Link href="/login" className="hover:text-blue-200">Login / Register</Link>
+            {session ? (
+              <Link href="/account" className="hover:text-blue-200">
+                Hi, {session.email.split("@")[0]}
+              </Link>
+            ) : (
+              <Link href="/login" className="hover:text-blue-200">Login / Register</Link>
+            )}
           </div>
         </div>
       </div>
@@ -54,8 +66,17 @@ export default function Header() {
             <Link href="/account" className="flex items-center gap-2 text-gray-700 hover:text-blue-600">
               <User className="w-6 h-6" />
               <div className="text-xs">
-                <p>Hello, Sign in</p>
-                <p className="font-bold">Account</p>
+                {session ? (
+                  <>
+                    <p>Hello, {session.email.split("@")[0]}</p>
+                    <p className="font-bold">Account</p>
+                  </>
+                ) : (
+                  <>
+                    <p>Hello, Sign in</p>
+                    <p className="font-bold">Account</p>
+                  </>
+                )}
               </div>
             </Link>
             <Link href="/wishlist" className="text-gray-700 hover:text-blue-600">

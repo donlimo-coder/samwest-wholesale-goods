@@ -50,7 +50,7 @@ export default function HelpPage() {
                  <div className="flex flex-wrap gap-8">
                     <div className="flex items-center gap-3">
                        <Phone className="w-5 h-5 text-blue-400" />
-                       <span className="font-bold">+254 700 000 000</span>
+                       <span className="font-bold">+254769014233</span>
                     </div>
                     <div className="flex items-center gap-3">
                        <Mail className="w-5 h-5 text-blue-400" />

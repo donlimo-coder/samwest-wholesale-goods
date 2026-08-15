@@ -92,7 +92,7 @@ export default function WholesaleBuyersPage() {
                <div className="space-y-6">
                   <div className="flex items-center gap-4">
                      <div className="bg-blue-500 p-2 rounded-lg"><Phone className="w-5 h-5" /></div>
-                     <span>+254 700 000 000</span>
+                     <span>+254769014233</span>
                   </div>
                   <div className="flex items-center gap-4">
                      <div className="bg-blue-500 p-2 rounded-lg"><Mail className="w-5 h-5" /></div>

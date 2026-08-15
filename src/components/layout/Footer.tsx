@@ -48,15 +48,15 @@ export default function Footer() {
             <ul className="space-y-3 text-gray-600">
               <li className="flex items-start gap-3">
                 <Phone className="w-5 h-5 text-blue-600 shrink-0" />
-                <span>+254 700 000 000</span>
+                <span>+254769014233</span>
               </li>
               <li className="flex items-start gap-3">
                 <MessageSquare className="w-5 h-5 text-green-600 shrink-0" />
-                <span>WhatsApp: +254 700 000 000</span>
+                <span>WhatsApp: +254769014233</span>
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="w-5 h-5 text-blue-600 shrink-0" />
-                <span>info@samwest.co.ke</span>
+                <span>info@samwest01.co.ke</span>
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-blue-600 shrink-0" />
